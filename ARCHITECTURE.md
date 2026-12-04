@@ -23,7 +23,7 @@ flowchart LR
 
 ## 3. Content
 
-25 documents in 5 categories, 27,619 words in total. Documents have between 880 and 1,379 words (median 1,117) and between 13 and 17 `##` sections. The longest single section has 322 words.
+25 documents in 5 categories, 27,619 words in total at the time of writing. Documents have between 880 and 1,379 words (median 1,117) and between 13 and 17 `##` sections. The longest single section has 322 words.
 
 | Category | Documents | Purpose |
 |---|---|---|
