@@ -1,149 +1,67 @@
 # ArchAI Knowledge Base
 
-This repository contains the knowledge base used by the Retrieval-Augmented Generation (RAG) component of **ArchAI**, an AI-assisted software architecture design framework for cloud-native SaaS applications.
+This repository contains the knowledge base used by the Retrieval-Augmented Generation (RAG) component of **ArchAI**, an AI-assisted software architecture design framework for cloud-native SaaS applications. ArchAI is a dissertation project.
 
-The purpose of this knowledge base is to provide reliable, structured, and domain-specific information that enables Large Language Models (LLMs) to generate architecture recommendations grounded in established software architecture principles and best practices.
+The documents give Large Language Models reliable, structured, domain-specific information, so that generated architecture recommendations are grounded in established principles and best practices instead of relying only on the model's internal knowledge. This improves accuracy, consistency, explainability, and traceability.
 
-Rather than relying solely on the model's internal knowledge, the RAG pipeline retrieves relevant documents from this repository to improve the accuracy, consistency, explainability, and traceability of generated architectural decisions.
+## Contents
 
----
-
-# Repository Structure
+25 documents in 5 categories. Names are shown exactly as they appear in the repository.
 
 ```
 Architecture Patterns/
-    Layered Architecture.md
-    Modular Monolith.md
+    EventDriven.md
+    HexagonalArchitecture.md
+    LayeredArchitecture.md
     Microservices.md
-    Event-Driven.md
-    Hexagonal Architecture.md
+    ModularMonolith.md
 
 SaaS Concepts/
-    Multi-tenancy.md
-    Tenant Isolation.md
+    API-Gateway.md
     Authentication.md
     Authorization.md
     Billing.md
-    API Gateway.md
+    Multi-tenancy.md
+    Tenant-isolation.md
 
 Technologies/
-    PostgreSQL.md
-    Redis.md
-    RabbitMQ.md
     Docker.md
     Kubernetes.md
+    PostgreSQL.md
+    RabbitMQ.md
+    Redis.md
 
 Quality Attributes/
-    Scalability.md
     Availability.md
-    Security.md
+    Cost-Optimization.md
     Maintainability.md
-    Cost Optimization.md
+    Scalability.md
+    Security.md
 
 ADR Templates/
-    Database Selection.md
-    Authentication Strategy.md
-    Deployment Strategy.md
-    Caching Strategy.md
+    Authentication-strategy.md
+    Caching-strategy.md
+    Database-selection.md
+    Deployment-strategy.md
 ```
 
----
+Folder names contain spaces, and file names mix two styles (`LayeredArchitecture.md`, `Tenant-isolation.md`). They are kept as they are, because other parts of ArchAI refer to documents by path. The convention for new documents is in [CODING_STYLE.md](CODING_STYLE.md).
 
-# Purpose of Each Category
+## Categories
 
-## Architecture Patterns
+| Category | Documents | What each document covers |
+|---|---|---|
+| Architecture Patterns | 5 | Overview, core principles, advantages and disadvantages, when to use and when to avoid the pattern, SaaS considerations, related patterns |
+| SaaS Concepts | 6 | Overview, core principles, SaaS considerations, common technologies, best practices, common challenges |
+| Technologies | 5 | Overview, advantages and disadvantages, alternatives, SaaS considerations, best practices, common challenges |
+| Quality Attributes | 5 | Overview, core principles, SaaS considerations, trade-offs with other quality attributes, best practices, common challenges |
+| ADR Templates | 4 | A reusable Architecture Decision Record for a common decision: status, context, decision drivers, considered options, comparison of alternatives, decision, rationale, consequences, risks, mitigation, impact on quality attributes, review date |
 
-Describes commonly used software architecture patterns, including:
+Every document in a category follows the same section structure. This makes semantic chunking by heading reliable. The exact required sections are listed in [CODING_STYLE.md](CODING_STYLE.md).
 
-- overview
-- core principles
-- advantages
-- disadvantages
-- appropriate use cases
-- architectural trade-offs
-- suitability for SaaS systems
+## How it is used
 
----
-
-## SaaS Concepts
-
-Documents important concepts specific to Software-as-a-Service applications, such as:
-
-- multi-tenancy
-- tenant isolation
-- authentication
-- authorization
-- billing
-- API gateways
-
-These documents help the assistant recommend SaaS-specific architectural decisions.
-
----
-
-## Technologies
-
-Provides concise technical references for technologies commonly used in cloud-native architectures.
-
-Each document focuses on:
-
-- purpose
-- strengths
-- limitations
-- common architectural use cases
-- integration considerations
-
----
-
-## Quality Attributes
-
-Defines software quality attributes that influence architectural decisions.
-
-Examples include:
-
-- scalability
-- availability
-- security
-- maintainability
-- cost optimization
-
-These documents are used when evaluating architectural trade-offs.
-
----
-
-## ADR Templates
-
-Contains reusable Architecture Decision Record (ADR) templates that guide the generation of structured architectural decisions.
-
-Each template includes:
-
-- Context
-- Decision
-- Alternatives
-- Consequences
-- Rationale
-
----
-
-# Writing Guidelines
-
-Each document should:
-
-- focus on a single topic
-- be concise and factual
-- avoid unnecessary marketing language
-- emphasize architectural reasoning
-- explain advantages and disadvantages
-- describe trade-offs where applicable
-- include SaaS-specific considerations when relevant
-- remain vendor-neutral whenever possible
-
-Documents should be written in Markdown using clear headings to facilitate semantic chunking during document indexing.
-
----
-
-# Intended Usage
-
-The knowledge base supports the following tasks:
+The knowledge base supports these ArchAI tasks:
 
 - software requirements analysis
 - architecture pattern recommendation
@@ -153,18 +71,30 @@ The knowledge base supports the following tasks:
 - architecture trade-off explanation
 - Architecture Decision Record (ADR) generation
 
-The repository is intended for retrieval by the RAG pipeline and is not designed to serve as comprehensive software architecture documentation.
+The `arch-ai-model` repository is designed to build its retrieval index from this repository at a **pinned commit**, so that every evaluation run can state exactly which version of the knowledge it used. For that reason, documents are not renamed or moved without a good reason. See [ARCHITECTURE.md](ARCHITECTURE.md).
 
----
+This repository is intended for retrieval by the RAG pipeline. It is not comprehensive software architecture documentation.
 
-# Scope
+## Scope
 
-This knowledge base focuses on early-stage software architecture design for modern cloud-native SaaS applications.
+The knowledge base focuses on early-stage software architecture design for modern cloud-native SaaS applications. Topics outside this scope are intentionally excluded, to keep retrieved context relevant and reduce noise during generation.
 
-Topics outside this scope are intentionally excluded to keep retrieved context relevant and reduce noise during generation.
+## Contributing
 
----
+- Read [CODING_STYLE.md](CODING_STYLE.md) before writing or changing a document.
+- Work on a branch and open a pull request. The default branch is `main`.
+- Pull requests are checked by CI: Markdown lint, the required sections of each category, and relative links.
+- Coding agents also follow [AGENTS.md](AGENTS.md).
 
-# License
+## Related repositories
+
+| Repository | Role |
+|---|---|
+| [arch-ai-model](https://github.com/Vasile07/arch-ai-model) | RAG pipeline, model server, and evaluation harness that use this knowledge base |
+| [arch-ai-api](https://github.com/Vasile07/arch-ai-api) | Backend |
+| [arch-ai-fe](https://github.com/Vasile07/arch-ai-fe) | Frontend |
+| [arch-ai-workspace](https://github.com/Vasile07/arch-ai-workspace) | Orchestration workspace: rules, tasks, plans, decisions |
+
+## License
 
 This repository is intended for academic research as part of the ArchAI dissertation project.
