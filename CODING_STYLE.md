@@ -166,7 +166,7 @@ Documents are split by heading, and a single section may be retrieved and read o
 ## 8. What CI checks
 
 1. **Markdown lint** on every `.md` file, with the rules in `.markdownlint-cli2.jsonc`. A few rules are relaxed so that the existing documents pass.
-2. **Structure** of every document in a category folder: it is in a known category folder; the file name has no spaces and ends in `.md`; it has one `#` title (two in ADR Templates); all required `##` sections are present, with exact text, in order.
+2. **Structure** of every document in a category folder: it is in a known category folder, with no nested folders; the file name has no spaces; it has one `#` title (two in ADR Templates); all required `##` sections are present, with exact text, in order; and `Summary` is the last `##` section. Markdown files outside the category folders are rejected, except the repository-level documents.
 3. **README contents:** the file list in the README matches the documents in the category folders, in both directions.
 4. **Relative links** in all `.md` files point to files that exist.
 
