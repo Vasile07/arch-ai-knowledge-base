@@ -1,0 +1,16 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local environment and secrets
+.env
+.env.*
+
+# Node.js (the Markdown lint runs through npx and installs nothing here)
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
