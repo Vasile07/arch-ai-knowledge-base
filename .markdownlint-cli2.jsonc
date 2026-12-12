@@ -20,7 +20,11 @@
     "MD047": false,
 
     // Style of the table delimiter row (|---|---|). Existing tables use the common dash-padded form.
-    "MD060": false
+    "MD060": false,
+
+        // Pull request templates start with a "##" heading, because GitHub shows the PR title above them.
+    // The category documents must still start with a "#" title, which scripts/check_docs.py enforces.
+    "MD041": false
   },
   "globs": ["**/*.md"],
   "ignores": ["node_modules/**"]
