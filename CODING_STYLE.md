@@ -150,7 +150,7 @@ Documents are split by heading, and a single section may be retrieved and read o
 
 ## 7. Adding, changing, and removing documents
 
-**Adding a document**
+### Adding a document
 
 1. Choose the category. If none fits, stop and discuss it (see section 2).
 2. Create the file with the required sections of the category, in order.

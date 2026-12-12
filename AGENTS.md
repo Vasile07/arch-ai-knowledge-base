@@ -16,7 +16,7 @@ Markdown documents only. They are the content that ArchAI's retrieval step draws
 ## Commands
 
 ```powershell
-npx markdownlint-cli2 "**/*.md"
+npx --yes markdownlint-cli2@0.24.2
 python scripts/check_docs.py
 ```
 
@@ -24,7 +24,7 @@ Run both before opening or updating a pull request. Never claim that they pass w
 
 ## Rules
 
-**Content**
+### Content
 
 - **Write original text.** Never copy text from books, articles, websites, or documentation.
 - **Never invent facts, sources, citations, quotes, or version numbers.** The documents ground the model's answers, so a wrong statement here spreads into every answer that retrieves it. If you are not sure that a technical claim is correct, do not state it as fact. List it under "Risks, limitations, and what CI does not cover" in the pull request, so the human can check it.
@@ -32,7 +32,7 @@ Run both before opening or updating a pull request. Never claim that they pass w
 - Follow `CODING_STYLE.md`: the required `##` sections of the category (exact text, in order), `Summary` last, the principles and the retrieval-oriented writing rules.
 - Documents belong in one of the five existing category folders. Do not create a new category or a nested folder.
 
-**Structure and stability**
+### Structure and stability
 
 - **Never rename, move, or delete a document, and never change the heading text of a required section,** unless the task says so. If a task requires it, the plan must also cover the README and every evaluation scenario that references the document.
 - **Do not change documents while a scored evaluation is running.** If the task or the context suggests one is in progress, stop and ask (see `ARCHITECTURE.md`, section 6).
@@ -40,14 +40,14 @@ Run both before opening or updating a pull request. Never claim that they pass w
 - If a change alters the structure rules, update `CODING_STYLE.md` and `scripts/check_docs.py` in the same pull request.
 - **Do not weaken the lint configuration or the check script to make CI pass,** unless the task says so. Fix the content instead.
 
-**Git and pull requests**
+### Git and pull requests
 
 - The default branch is `main`. Do not assume.
 - Work on a branch named `T-NNN-short-name`. **Never commit directly to `main`.** Small, focused commits. Do not force-push, rewrite published history, or merge.
 - Commit messages and pull request titles use conventional commits, with the task ID: `docs: add rate limiting document (T-NNN)`.
 - Fill in the pull request template honestly. Open pull requests as drafts, and mark one ready only when CI is green.
 
-**General**
+### General
 
 - This repository is public. Never commit secrets, personal data, or content from the private `arch-ai-paper` repository.
 - Do not invent decisions. Items marked Open or Proposed in any document are not decided. Ask, or put the question in the plan.

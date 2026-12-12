@@ -1,0 +1,27 @@
+{
+  // Markdown lint settings for the knowledge base. Rules not listed here use the defaults.
+  "config": {
+    "default": true,
+
+    // Paragraphs are written as one line each, and some are over 700 characters.
+    "MD013": false,
+
+    // The same heading text can repeat under different parent sections (for example
+    // "Advantages" under several subsections). Only siblings must be unique.
+    "MD024": { "siblings_only": true },
+
+    // ADR Templates have a document title and a second "# ADR: ..." heading that starts the template.
+    "MD025": false,
+
+    // A few existing code blocks have no language label.
+    "MD040": false,
+
+    // Existing files do not end with a newline.
+    "MD047": false,
+
+    // Style of the table delimiter row (|---|---|). Existing tables use the common dash-padded form.
+    "MD060": false
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**"]
+}
